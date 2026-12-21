@@ -3,9 +3,6 @@ name: Build OOP Explorer Windows EXE
 on:
   workflow_dispatch:
   push:
-    paths:
-      - 'OOP_Explorer_ver.1.45_Windows_Build_Package.zip'
-      - '.github/workflows/build-windows-exe.yml'
 
 permissions:
   contents: read
@@ -28,7 +25,7 @@ jobs:
         run: |
           $archive = Join-Path $env:GITHUB_WORKSPACE 'OOP_Explorer_ver.1.45_Windows_Build_Package.zip'
           if (!(Test-Path $archive)) {
-            throw "Project archive is missing. Upload OOP_Explorer_ver.1.45_Windows_Build_Package.zip to the repository root, then run this workflow again."
+            throw "Project archive is missing. Upload OOP_Explorer_ver.1.45_Windows_Build_Package.zip to the repository root."
           }
           $destination = Join-Path $env:RUNNER_TEMP 'oop-explorer-package'
           New-Item -ItemType Directory -Path $destination -Force | Out-Null
